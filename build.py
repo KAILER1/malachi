@@ -451,7 +451,7 @@ PROJECTS.append(dict(
         ("My role", "Solo project, full creative control"),
         ("Deliverables", "Posters, billboards, social posts, documentary photography, website"),
     ],
-    links=[],
+    links=[("Campaign website (Figma)", "https://www.figma.com/make/YOCzRHXSNN9yh9mvzJd44v/Website")],
     hero=dict(kind="img", im=I[20], alt="Invisible Poverty billboard mockup"),
     sections=[
         ("Overview", [para(s, "My project is focused on invisible poverty")]),
