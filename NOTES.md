@@ -171,3 +171,11 @@ Every image needs real alt text. Keep it to what the image shows.
     (`object-fit:cover` with `height:100%` or an `aspect-ratio`) were never
     affected, which is why only the project galleries and the About photo
     showed it.
+
+23. **Credits are a list, not a paragraph.** `project_page()` emits
+    `<ul class="cs-credits">` with `<li><strong>names</strong><span>role</span></li>`
+    — and the two flip order when `credits_by_role` is set. Styling the `ul`
+    as a block ran the role and the names together with nothing between them
+    ("Account managersSydney Spotts, Merina Begum"). The stylesheet now lays
+    each `li` out as a row and uses `order` to pin the role left whichever way
+    round the DOM has them.

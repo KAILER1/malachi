@@ -287,7 +287,20 @@ main{position:relative;z-index:1;margin-left:var(--rail);max-width:var(--max);pa
 .cs-media figcaption{color:#9aa8c2;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:9px 2px 2px}
 .cs-media .lb-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 @media (max-width:640px){.cs-media{grid-template-columns:minmax(0,1fr)}}
-.cs-credits{color:var(--muted);font-size:13.5px;padding:18px 0 clamp(30px,4vw,56px);border-top:1px solid var(--line)}
+/* Credits are a <ul> of <strong>/<span> pairs. The build puts the NAMES in
+   <strong> and the ROLE in <span>, but their order inside the <li> flips
+   depending on credits_by_role, so `order` pins the role left either way. */
+.cs-credits{list-style:none;margin:0;padding:14px 0 clamp(30px,4vw,56px);border-top:1px solid var(--line)}
+.cs-credits li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;
+  justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.cs-credits li:last-child{border-bottom:0}
+.cs-credits span{order:0;flex:none;color:var(--muted);font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase}
+.cs-credits strong{order:1;color:var(--ink);font-weight:600;font-size:14.5px;text-align:right}
+@media (max-width:560px){
+  .cs-credits li{justify-content:flex-start;gap:3px}
+  .cs-credits strong{text-align:left;width:100%}
+}
 .cs-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);
   align-items:center;padding:clamp(30px,4vw,56px) 0 clamp(48px,7vw,96px);border-top:1px solid var(--ink)}
 .cs-next .display{font-size:clamp(26px,3.4vw,48px);font-stretch:74%;transition:color .25s}
