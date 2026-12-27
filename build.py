@@ -459,12 +459,30 @@ PROJECTS.append(dict(
                       .replace("This project will contain", "The project contains")
                       .replace("I will also build a website that contains", "A campaign website carries")]),
     ],
+    # All 26 images from the source page. Images 7-11, 14-18, 21 and 23-25 were
+    # left out of the first build; they are grouped below by their pixel
+    # dimensions, which is the only thing that distinguishes them without
+    # opening each one. Malachi to confirm the labels.
     gallery=[dict(cols=5, ratio="9 / 16", items=[(I[i], "Invisible Poverty poster, black-and-white portrait with headline") for i in range(5)]),
              dict(cols=2, items=[(I[5], "Invisible Poverty billboard: “The heaviest backpack is the one nobody else can see”"),
                                  (I[6], "Invisible Poverty billboard: “How do you do homework if you are homeless”")]),
+             dict(cols=3, items=[(I[7], "Invisible Poverty billboard mockup"),
+                                 (I[8], "Invisible Poverty billboard mockup"),
+                                 (I[9], "Invisible Poverty billboard mockup")]),
+             dict(cols=3, items=[(I[10], "Invisible Poverty social post"),
+                                 (I[11], "Invisible Poverty social post"),
+                                 (I[17], "Invisible Poverty social post")]),
              dict(cols=3, items=[(I[12], "Invisible Poverty poster in a bus shelter"), (I[13], "Invisible Poverty poster on the street"),
                                  (I[19], "Invisible Poverty poster mockup")]),
-             dict(cols=1, items=[(I[22], "Invisible Poverty campaign website on a laptop")])],
+             dict(cols=3, items=[(I[14], "Documentary photograph from the Invisible Poverty campaign"),
+                                 (I[15], "Documentary photograph from the Invisible Poverty campaign"),
+                                 (I[16], "Documentary photograph from the Invisible Poverty campaign"),
+                                 (I[18], "Documentary photograph from the Invisible Poverty campaign"),
+                                 (I[21], "Documentary photograph from the Invisible Poverty campaign")]),
+             dict(cols=2, items=[(I[22], "Invisible Poverty campaign website on a laptop"),
+                                 (I[23], "Invisible Poverty campaign website on a laptop"),
+                                 (I[24], "Invisible Poverty campaign website on a laptop"),
+                                 (I[25], "Invisible Poverty campaign website on a laptop")])],
 ))
 
 # --- Nike ---
