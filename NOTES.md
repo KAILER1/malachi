@@ -1,0 +1,162 @@
+# Notes and open questions
+
+Everything on the site comes from your old Wix site (malachipatton.com, as of Dec 2026, saved in `content/source.json`) or from your resume. Project write-ups were reworded in plainer language with the same facts and ideas. Read each page and change anything that doesn't sound like you.
+
+## Questions only you can answer
+
+1. **Email.** The site and resume use Kai60219@gmail.com. A firstname.lastname address reads more professionally.
+2. **Phone number.** The resume PDF on the site includes your phone number, and the site is public. Keep it, or swap in a version without it.
+3. **Nike** is labeled "Spec campaign". Is that right?
+4. **Years** for REPLY., Fentanyl, Invisible Poverty and Nike.
+5. **CityTechLink.** One sentence on what you built yourself versus what the AI tools did.
+6. **Outcomes** for REPLY., Fentanyl, Invisible Poverty and Nike, if any (grades, shows, feedback, results).
+7. **The Black Canon.** A higher-resolution still, and which film is "the archive" and which is "the present".
+8. **TALLIED.** The Wix page mentioned a Figma link that wasn't clickable. Only the presentation link is on the site now.
+9. **Photography.** Choose your final 12–15 and add captions (place, year).
+10. **NYPIRG work** (infographics, data visualizations) isn't in the portfolio yet. It could be a strong 9th project.
+11. **Resume link.** The resume points to malachipatton.com. Update it if the address changes.
+12. **CityTechLink video** is only 720p. Upload a sharper version if you have one.
+
+## Known technical gaps
+
+- Images and videos still load from Wix. See "Before cancelling Wix" in README.md before you shut that site down.
+- Old Wix links: only `/work/ohg/` redirects. Other old Wix addresses won't carry over.
+
+---
+
+## Redesign pass (Dec 2026)
+
+The dark theme is gone. The site now runs on Malachi's own colour system,
+the one he defended in REPLY. and TALLIED: slip cream ground (`#f4f1ea`),
+asphalt navy ink (`#0b2149`), MTA blue (`#0039a6`), signal orange (`#ff6319`).
+
+**Orange is a fill colour only.** On cream it measures 2.65:1, so it cannot
+carry text and does not. Accent *text* uses `--accent-text`, which is the blue
+(8.7:1). The award chip is a white card with an orange bar rather than orange
+with text on it, for the same reason.
+
+What was added:
+
+- **Kinetic hero.** The name is split into per-letter spans and the Archivo
+  width axis (62%–125%) is animated instead of moving boxes: letters widen and
+  rise on load, drift on a slow wave while idle, and open toward the cursor.
+  `prefers-reduced-motion` and coarse pointers get the static version.
+- **Gloss and depth.** Hard offset plus soft drop shadow, a sheen that travels
+  across each card on hover, and a small (4.5°) lean toward the cursor.
+  No frosted glass anywhere: it dates the work and reads as default AI output.
+- **Scroll reveals**, staggered by position within their group.
+- **Second track** for non-advertising work (`ORDER_OTHER` in build.py).
+  Empty for now. While `DRAFT_BANNER` is on, three dashed placeholders show
+  the shape of the section; they disappear the moment the banner goes off.
+- The nav subtitle and hero eyebrow both now read "Designer & Copywriter",
+  not "Advertising", since non-advertising work is coming.
+
+Still open:
+
+13. **Which positioning line is right.** Three different ones were on the page
+    (tab title, nav subtitle, hero). They now all say designer and copywriter.
+    Confirm that's the one.
+14. **Non-advertising projects.** Each needs: title, what it is, what he made,
+    the year, and the images. Then a `PROJECTS.append(...)` block and its slug
+    in `ORDER_OTHER`.
+15. **`SITE_URL`** in build.py is still the `USERNAME` placeholder. It has to be
+    set before launch or link previews break.
+16. **`ALLOW_SEARCH_ENGINES`** is True and `DRAFT_BANNER` is True. Turn the
+    banner off at launch; leave search engines on.
+
+---
+
+## Game-UI port (Dec 26, 2026)
+
+The cream editorial version is gone. The site is now a console-game interface
+on white, built from the same content. Three rules hold the system together:
+
+1. **Orange is a fill.** On white it measures 2.6:1, so it never carries text.
+   `--flame` (3.9:1) is for display type only, 24px+ or bold 19px+. Small
+   accents use `--blue` (8.7:1). This is why "OPEN" and the project numbers
+   are blue rather than orange.
+2. **Media sits in an ink mount.** Artwork with no frame floats on white.
+   Every image gets a notched ink plate with a hairline inside it, so dark
+   work doesn't merge into its own frame.
+3. **Structure is ink, not grey.** Hairline greys read as an unfinished
+   template on white. Rules are 1px ink.
+
+What changed:
+
+- **Type.** Archivo is out, Saira is in for display. Saira also carries a
+  width axis (50%–125%), so the kinetic headline still works and the type
+  now reads game instead of editorial. Chakra Petch carries every HUD label.
+  All five font files are self-hosted in `static/assets/fonts/`.
+- **The top bar became a fixed left rail**, solid ink, with numbered sections.
+  On the home page it tracks which section you're in. Under 900px it turns
+  into a scrolling bar at the top.
+- **The home page is a title screen**: the Brooklyn Bridge photo at about half
+  strength over near-black, three layers of generated smoke screen-blended and
+  drifting, masked to the lower half so it reads as mist off the river. Then it
+  hard-cuts to the white page. `assets/smoke.webp` is a seamless 1024px tile
+  (20KB) made from fractal noise; the three `.smoke` layers reuse it at
+  different scales and speeds.
+- **Sections are numbered**: 01 Title, 02 Record, 03 Missions, 04 Side Ops,
+  05 Photo Mode, 06 Comms.
+- Cards lift and their mount snaps orange on hover, with a sheen that travels
+  across the plate and bracket corners that frame it.
+
+Watch out for: every single-column grid uses `minmax(0,1fr)`, never `1fr`.
+Plain `1fr` lets a track grow to the image's intrinsic width and the page
+scrolls sideways on phones. That bug hit four grids during the port.
+
+Still open:
+
+17. **Non-advertising projects.** Side Ops renders placeholders while
+    `DRAFT_BANNER` is on. Each real project needs a `PROJECTS.append(...)`
+    block and its slug in `ORDER_OTHER`.
+18. **`SITE_URL`** is still the `USERNAME` placeholder.
+19. **`DRAFT_BANNER`** is True. Turn it off at launch; the Side Ops
+    placeholders disappear with it.
+20. The images still come from Wix. See the section above before cancelling.
+
+---
+
+## Adding a non-advertising project yourself
+
+The build used to accept Wix URLs only; `media_id()` crashed on anything else.
+It now takes local files too, so a new project needs no Wix upload.
+
+1. Put the images in `static/assets/work/` (any folder under `static/assets/`).
+2. Add the project near the other `PROJECTS.append(...)` blocks in `build.py`.
+   An image is `{"url": "work/your-file.jpg"}` — the path relative to
+   `static/assets/`, no leading slash. Width and height are read from the file
+   at build time, so you don't supply them. Wix URLs still work as before.
+3. Put the slug in `ORDER` *and* in `ORDER_OTHER`. `ORDER` sets the position,
+   `ORDER_OTHER` moves it out of Work and into Side Ops.
+4. Run `python3 build.py`.
+
+The shortest project that will build:
+
+    s = "your-slug"
+    PROJECTS.append({
+        "slug": s,
+        "title": "Your Title",
+        "kind": "Poster series · Self-directed",
+        "line": "One line for the card.",
+        "summary": "A longer line for the top of its own page.",
+        "cover": "work/your-cover.jpg",
+        "facts": [("Format", "Four posters"), ("My role", "Design")],
+        "hero": {"kind": "img", "im": {"url": "work/your-hero.jpg"}, "alt": "Describe it"},
+        "sections": [("The work", ["A paragraph."])],
+        "gallery": [{"cols": 2, "items": [({"url": "work/a.jpg"}, "Alt text")]}],
+    })
+    ORDER.append(s); ORDER_OTHER.append(s)
+
+Every image needs real alt text. Keep it to what the image shows.
+
+21. **Portrait covers get cropped.** The cards are 4:3 landscape; the TALLIED
+    posters are 4:5 portrait, so a poster used as a card cover loses its top
+    line. It showed up the moment real artwork went into a preview, and the
+    abstract placeholders had hidden it completely. Three ways out, none of
+    them chosen yet:
+    - give `.mp-card__img` a taller aspect ratio (4:5 or 1:1) so posters fit;
+    - use the mockups as covers and keep raw posters for the project pages;
+    - set `object-position` per project so the headline always survives.
+    Landscape mockups and photographs are unaffected. Decide this with the real
+    covers in front of you, not from a mockup.
