@@ -160,3 +160,14 @@ Every image needs real alt text. Keep it to what the image shows.
     - set `object-position` per project so the headline always survives.
     Landscape mockups and photographs are unaffected. Decide this with the real
     covers in front of you, not from a mockup.
+
+22. **`height:auto` on images is load-bearing.** `img_tag` emits `width` and
+    `height` attributes so the page reserves space while images load. Browsers
+    treat those as low-priority CSS, so a rule setting `width:100%` overrides
+    the width hint but leaves the height hint in force, and every uncropped
+    image renders at its full attribute height. A 1600x2400 image came out
+    818x2400. The global `img,video` rule in the stylesheet carries
+    `height:auto` for this reason. Don't remove it. Images that crop
+    (`object-fit:cover` with `height:100%` or an `aspect-ratio`) were never
+    affected, which is why only the project galleries and the About photo
+    showed it.
