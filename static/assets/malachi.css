@@ -294,13 +294,16 @@ main{position:relative;z-index:1;margin-left:var(--rail);max-width:var(--max);pa
 .cs-credits li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;
   justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
 .cs-credits li:last-child{border-bottom:0}
-.cs-credits span{order:0;flex:0 1 auto;min-width:0;color:var(--muted);font-size:11px;font-weight:600;
-  letter-spacing:.18em;text-transform:uppercase}
-.cs-credits strong{order:1;color:var(--ink);font-weight:600;font-size:14.5px;text-align:right}
+/* Whichever element comes FIRST is the label. Don't reorder: the build writes
+   (role, names) for some projects and (person, their role) for others, and
+   forcing one order makes the second kind read backwards. */
+.cs-credits li > *:first-child{flex:0 1 auto;min-width:0;color:var(--muted);font-size:11px;
+  font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.cs-credits li > *:last-child{color:var(--ink);font-weight:600;font-size:14.5px;text-align:right}
 @media (max-width:560px){
   .cs-credits li{justify-content:flex-start;gap:3px}
-  .cs-credits span,.cs-credits strong{width:100%;text-align:left}
-  .cs-credits span{letter-spacing:.12em}
+  .cs-credits li > *{width:100%;text-align:left}
+  .cs-credits li > *:first-child{letter-spacing:.12em}
 }
 .cs-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);
   align-items:center;padding:clamp(30px,4vw,56px) 0 clamp(48px,7vw,96px);border-top:1px solid var(--ink)}

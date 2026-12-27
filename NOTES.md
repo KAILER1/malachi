@@ -177,5 +177,7 @@ Every image needs real alt text. Keep it to what the image shows.
     — and the two flip order when `credits_by_role` is set. Styling the `ul`
     as a block ran the role and the names together with nothing between them
     ("Account managersSydney Spotts, Merina Begum"). The stylesheet now lays
-    each `li` out as a row and uses `order` to pin the role left whichever way
-    round the DOM has them.
+    each `li` out as a row, styling whichever element comes FIRST as the label.
+    An earlier attempt used `order` to force the role left, which made TALLIED
+    read backwards ("Concept and system design — Nour Mohsen"), because that
+    project lists people first and their role second. Don't reorder them.
