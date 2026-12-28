@@ -255,4 +255,18 @@ Every image needs real alt text. Keep it to what the image shows.
       as a dark brown gap. The fold is now drawn: a narrow dark band at x=262
       with a wider board-edge shadow at x=305.
 
+    - The spine's top edge must converge to the SAME vanishing point as its
+      foot. Measuring it off the silhouette gave (135,167)->(242,146), tilting
+      up to the right while the foot tilts down to the right: the two edges
+      diverged, and horizontal type on the spine came out leaning against the
+      book instead of with it. The silhouette top is the rounded roll-over and
+      the far board, not the flat face.
+      Derived properly: the front face's two clean edges (page-block bottom,
+      slope -0.156, and the foot, slope -0.286) meet at (9740,-1272). Verticals
+      stay vertical here, so there is no roll and the horizon is that same
+      y=-1272. The spine's foot carried back to the horizon puts its vanishing
+      point at (-8379,-1272), which makes the spine's top edge
+      (135,170)->(242,188), slope +0.169. "LONDON" then sits at about +10 deg,
+      falling to the right with the book.
+
     Malachi knows it is a composite and can say so if anyone asks.
