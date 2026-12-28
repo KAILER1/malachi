@@ -182,11 +182,10 @@ Every image needs real alt text. Keep it to what the image shows.
     read backwards ("Concept and system design — Nour Mohsen"), because that
     project lists people first and their role second. Don't reorder them.
 
-24. **Years.** Both Side Ops projects are Fall 2025, now in their `facts`.
-    Note that no other project page shows a year at all: the Wix scrape never
-    carried dates, so the eight advertising pages have none. Either get the
-    years from Malachi and add a `("Year", ...)` row to each, or take the two
-    back out. Mixed is the one option that looks like an oversight.
+24. **No years anywhere, on purpose.** The Wix scrape never carried dates, so
+    no project page shows one. Fall 2025 was briefly added to the two Side Ops
+    pages and then removed, because two dated projects beside eight undated
+    ones reads as an oversight. If years ever go on, they go on all ten.
 
 25. **First project with local images.** `static/assets/work/pinocchio-*.webp`.
     Nothing about it touches Wix, which is the pattern for everything added
