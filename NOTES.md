@@ -189,3 +189,17 @@ Every image needs real alt text. Keep it to what the image shows.
 25. **First project with local images.** `static/assets/work/pinocchio-*.webp`.
     Nothing about it touches Wix, which is the pattern for everything added
     from here on.
+
+26. **`cover_fit="contain"` and `hero_narrow`.** Two options added for the
+    Salvia plate and reusable elsewhere. `cover_fit="contain"` shows a whole
+    image on a white plate inside the ink mount instead of cropping it to the
+    card's 4:3 — this is the per-project answer to the portrait-crop problem in
+    item 21, so it can be applied to the poster covers too. `hero_narrow=True`
+    caps the case-study hero at 720px, for originals too small to fill the
+    page without going soft.
+
+27. **Salvia source file is only 612x792.** Malachi's upload was shrunk in
+    transit. Get the original and rebuild `static/assets/work/salvia.webp`;
+    `hero_narrow` can come off once it does.
+
+28. **Neither Side Ops project has a year.** Ask Malachi for both.

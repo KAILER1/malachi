@@ -677,14 +677,39 @@ PROJECTS.append(dict(
         "three bodies on the stones around him.")])],
 ))
 
+# --- Salvia 'Big Blue' (botanical illustration, Side Ops) ---
+SALVIA = {"url": "work/salvia.webp"}
+PROJECTS.append(dict(
+    slug="salvia", src=None, title="Salvia \u2018Big Blue\u2019",
+    kind="Botanical illustration", badge=None,
+    line="Drawn by hand from the plant at the Brooklyn Botanic Garden.",
+    summary="A study of Salvia longispicata \u00d7 farinacea, drawn from life and colored in Photoshop.",
+    cover="work/salvia.webp", cover_fit="contain", hero_narrow=True,
+    facts=[
+        ("Subject", "Salvia longispicata \u00d7 farinacea"),
+        ("Medium", "Hand drawing, colored in Photoshop"),
+        ("Drawn from", "Brooklyn Botanic Garden"),
+    ],
+    links=[],
+    hero=dict(kind="img", im=SALVIA,
+              alt="Botanical plate of Salvia \u2018Big Blue\u2019: a purple flower spike on a green stem, with the root system drawn separately above it, titled in script."),
+    sections=[
+        ("The drawing", [
+            "Drawn by hand from the plant at the Brooklyn Botanic Garden, then colored in Photoshop. "
+            "The plate carries the flower spike with the root system drawn separately above it, under "
+            "the common and botanical names."]),
+    ],
+    gallery=[],
+))
+
 ORDER = ["tallied", "the-black-canon", "obesity-without-stigma", "reply", "citytechlink", "fentanyl", "invisible-poverty", "nike",
-         "pinocchio"]
+         "pinocchio", "salvia"]
 PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
 
 # ---------- second track: work that isn't advertising ----------
 # Add a project the normal way (PROJECTS.append + ORDER), then put its slug
 # here and it moves out of the campaigns grid into its own section below.
-ORDER_OTHER = ["pinocchio"]
+ORDER_OTHER = ["pinocchio", "salvia"]
 
 ADS = [q for q in PROJECTS if q["slug"] not in ORDER_OTHER]
 OTHERS = sorted((q for q in PROJECTS if q["slug"] in ORDER_OTHER),
@@ -704,6 +729,10 @@ CARD_COVERS = {
 
 def card(p, n, featured=False):
     badge = f'<span class="mp-card__badge">{E(p["badge"])}</span>' if p.get("badge") else ""
+    # cover_fit="contain" shows the whole image on a white plate instead of
+    # cropping it to the card's 4:3, for portrait art that loses something
+    # important at the edges (see NOTES 21).
+    fit = " is-fit" if p.get("cover_fit") == "contain" else ""
     covers = CARD_COVERS.get(p["slug"])
     if covers:
         per = 100 // len(covers)
@@ -718,7 +747,7 @@ def card(p, n, featured=False):
         media = (f'<video muted playsinline loop preload="metadata" aria-label="{E(p["title"])} film still" '
                  f'data-hover-play><source src="{p["cover_video"]}#t=4" type="video/mp4" /></video>')
     return f"""        <a class="mp-card" data-reveal href="{BASE}/work/{p["slug"]}/">
-          <div class="mp-card__img">{media}{badge}</div>
+          <div class="mp-card__img{fit}">{media}{badge}</div>
           <div class="mp-card__body"><h3><span class="mp-card__n">{n:02d}</span>{E(p["title"])}</h3><span class="mp-card__kind">{E(p["kind"])}</span></div>
           <p class="mp-card__line">{E(p["summary"] if featured else p["line"])}</p>
         </a>
@@ -758,7 +787,8 @@ def project_page(p, nxt):
     hero = ""
     h = p.get("hero")
     if h and h["kind"] == "img":
-        hero = f'<div class="cs-hero-media">{img_tag(h["im"], h["alt"], sizes="(max-width: 1320px) 100vw, 1320px", eager=True)}</div>'
+        narrow = " is-narrow" if p.get("hero_narrow") else ""
+        hero = f'<div class="cs-hero-media{narrow}">{img_tag(h["im"], h["alt"], sizes="(max-width: 1320px) 100vw, 1320px", eager=True)}</div>'
     elif h and h["kind"] == "video":
         hero = f'<div class="cs-hero-media">{video_tag(h["src"], h["label"])}</div>'
 
