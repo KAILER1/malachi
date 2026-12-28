@@ -648,6 +648,7 @@ PROJECTS.append(dict(
     facts=[
         ("Format", "Cover and interior illustration"),
         ("My role", "Illustrator and writer"),
+        ("Year", "Fall 2025"),
     ],
     links=[],
     hero=dict(kind="img", im=PIN_COVER,
@@ -689,6 +690,7 @@ PROJECTS.append(dict(
         ("Subject", "Salvia longispicata \u00d7 farinacea"),
         ("Medium", "Hand drawing, colored in Photoshop"),
         ("Drawn from", "Brooklyn Botanic Garden"),
+        ("Year", "Fall 2025"),
     ],
     links=[],
     hero=dict(kind="img", im=SALVIA,
