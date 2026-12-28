@@ -192,6 +192,10 @@ main{position:relative;z-index:1;margin-left:var(--rail);max-width:var(--max);pa
 .mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px);
   padding-bottom:clamp(48px,7vw,96px)}
 .mp-grid--other{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* a third of the width is too narrow to sit the title and the kind label on
+   one baseline: the title wraps and the label lands on top of its second line */
+.mp-grid--other .mp-card__body{flex-direction:column;align-items:flex-start;gap:5px}
+.mp-grid--other .mp-card__kind{white-space:normal}
 @media (max-width:980px){.mp-grid--other{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.mp-grid,.mp-grid--other{grid-template-columns:minmax(0,1fr)}}
 .mp-card{display:block;position:relative}

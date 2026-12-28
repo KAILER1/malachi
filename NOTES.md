@@ -181,3 +181,11 @@ Every image needs real alt text. Keep it to what the image shows.
     An earlier attempt used `order` to force the role left, which made TALLIED
     read backwards ("Concept and system design — Nour Mohsen"), because that
     project lists people first and their role second. Don't reorder them.
+
+24. **Pinocchio Reimagined has no year.** Every other project page carries one
+    through its source data; this one was added by hand and Malachi hasn't said
+    when he made it. Ask him and add it to `facts`.
+
+25. **First project with local images.** `static/assets/work/pinocchio-*.webp`.
+    Nothing about it touches Wix, which is the pattern for everything added
+    from here on.

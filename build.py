@@ -635,13 +635,56 @@ REWRITES = {
 for _p in PROJECTS:
     _p.update(REWRITES.get(_p["slug"], {}))
 
-ORDER = ["tallied", "the-black-canon", "obesity-without-stigma", "reply", "citytechlink", "fentanyl", "invisible-poverty", "nike"]
+# --- Pinocchio Reimagined (illustration, Side Ops) ---
+# Images are local files under static/assets/, not Wix URLs.
+PIN_COVER = {"url": "work/pinocchio-cover.webp"}
+PIN_ALLEY = {"url": "work/pinocchio-alley.webp"}
+PROJECTS.append(dict(
+    slug="pinocchio", src=None, title="Pinocchio Reimagined",
+    kind="Illustration \u00b7 Character design", badge=None,
+    line="A childhood story retold as psychological horror.",
+    summary="A retelling of Pinocchio in which the lie that gives him away becomes the thing that kills.",
+    cover="work/pinocchio-cover.webp",
+    facts=[
+        ("Format", "Cover and interior illustration"),
+        ("My role", "Illustrator and writer"),
+    ],
+    links=[],
+    hero=dict(kind="img", im=PIN_COVER,
+              alt="Pinocchio in profile, his face a cracked skull, his nose extended into a blood-covered blade. The words “No strings on me” run alongside it."),
+    sections=[
+        ("The challenge", ["Reimagine a well-known childhood story in a way that shifts its tone and meaning while keeping the narrative clear."]),
+        ("The approach", [
+            "I explored deception, consequence and the loss of innocence by altering the visual tone and atmosphere of the story. "
+            "The cover and the interior layouts were built to create unease through contrast, shadow and distortion. "
+            "By manipulating familiar imagery into something unsettling, the project reframes a traditional moral tale as a psychological horror."]),
+        ("The story", [
+            "Pinocchio lives among the villagers of a small Italian town, desperate to be accepted as one of them despite being made of wood. "
+            "At first the villagers are wary but curious about the puppet boy brought to life. He wants nothing more than to fit in, to make "
+            "friends, and to be seen as normal. But whenever he lies his nose grows, however small the lie, and the sharp splintered nose "
+            "becomes a danger to anyone standing near him.",
+            "As strange injuries start appearing around the village, people whisper about the wooden boy and the curse he carries. Pinocchio "
+            "panics and hides the truth, telling more lies to protect himself from rejection, and each lie makes the transformations more "
+            "violent and unpredictable. The villagers\u2019 curiosity turns to fear, then to anger. They watch him closely, convinced he is the "
+            "cause of the harm spreading through the town.",
+            "He is trapped between the villagers who want answers and his own growing fear that he may truly be dangerous. The more he tries "
+            "to cover the truth, the more his body betrays him. When the villagers finally confront him, his nose becomes a weapon and kills "
+            "everyone around him. He is horrified at first. Then he realises he does not need to be accepted by anyone, that he is better off "
+            "alone, and he begins killing the rest of the villagers until no one is left alive."]),
+    ],
+    gallery=[dict(cols=1, items=[(PIN_ALLEY,
+        "A cobblestone alley at night. Pinocchio stands under a streetlight casting a long shadow, blood running from the tip of his nose, "
+        "three bodies on the stones around him.")])],
+))
+
+ORDER = ["tallied", "the-black-canon", "obesity-without-stigma", "reply", "citytechlink", "fentanyl", "invisible-poverty", "nike",
+         "pinocchio"]
 PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
 
 # ---------- second track: work that isn't advertising ----------
 # Add a project the normal way (PROJECTS.append + ORDER), then put its slug
 # here and it moves out of the campaigns grid into its own section below.
-ORDER_OTHER = []
+ORDER_OTHER = ["pinocchio"]
 
 ADS = [q for q in PROJECTS if q["slug"] not in ORDER_OTHER]
 OTHERS = sorted((q for q in PROJECTS if q["slug"] in ORDER_OTHER),
@@ -781,7 +824,6 @@ def other_track():
     elif DRAFT_BANNER:
         slots = [
             ("Design", "Type, layout, identity or editorial work with no campaign attached."),
-            ("Motion", "Anything that moves. Work the campaign pages don't show."),
             ("Experiment", "Self-directed. The thing you made because you wanted to see it."),
         ]
         cards = "".join(
@@ -795,7 +837,7 @@ def other_track():
                 'Each real project drops into this grid.</p>')
     else:
         return ""
-    count = f"{len(OTHERS)} projects" if OTHERS else "Empty"
+    count = (f"{len(OTHERS)} project" + ("s" if len(OTHERS) != 1 else "")) if OTHERS else "Empty"
     return f"""      <div class="mp-section-head" id="side"><h2><em>05</em>Side Ops</h2><p>Work that isn't advertising <i>/</i> {count}</p></div>
       <div class="mp-track">{note}</div>
       <div class="mp-grid mp-grid--other">
