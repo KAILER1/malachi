@@ -703,7 +703,7 @@ PROJECTS.append(dict(
 ))
 
 # --- The Call of the Wild (book design, Side Ops) ---
-WILD = {k: {"url": f"work/wild-{k}.webp"} for k in ("jacket", "flat", "cover", "spec")}
+WILD = {k: {"url": f"work/wild-{k}.webp"} for k in ("flat", "cover", "spec", "hardcover", "jacketed")}
 PROJECTS.append(dict(
     slug="call-of-the-wild", src=None, title="The Call of the Wild",
     kind="Book design \u00b7 Typography", badge=None,
@@ -727,9 +727,12 @@ PROJECTS.append(dict(
             "Inside the jacket the hardcover is bark brown with the title in copper foil, a dark umber "
             "spine, burnt orange end papers and a brown and orange end band."]),
     ],
-    gallery=[dict(cols=2, items=[
+    gallery_first=[dict(cols=2, items=[
                 (WILD["cover"], "The front cover on its own: the title spelled in bones over dark red bone texture, with Jack London\u2019s name below."),
-                (WILD["spec"], "Book design sheet: the bark brown hardcover and dark umber spine with the title in copper foil, beside the paper and finishing specifications.")])],
+                (WILD["jacketed"], "The jacket wrapped on the book, three quarter view, with the spine reading The Call of the Wild above 3527 Press.")])],
+    gallery=[dict(cols=2, items=[
+                (WILD["hardcover"], "The hardcover under the jacket: bark brown boards and a dark umber spine, the title in copper foil."),
+                (WILD["spec"], "Book design sheet: the hardcover and spine beside the paper, foil and finishing specifications.")])],
 ))
 
 ORDER = ["tallied", "the-black-canon", "obesity-without-stigma", "reply", "citytechlink", "fentanyl", "invisible-poverty", "nike",

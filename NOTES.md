@@ -213,3 +213,17 @@ Every image needs real alt text. Keep it to what the image shows.
     of 20 separates them cleanly. A first attempt at 48 caught the copper
     highlights and turned them lilac. The source file is unchanged; only
     `static/assets/work/wild-spec.webp` is the edited version.
+
+30. **The jacket mockup is composited, not photographed.** Malachi had a
+    hardcover mockup but none of the jacket. `work/wild-jacketed.webp` was
+    built by perspective-warping his flat jacket artwork onto the exact
+    geometry of his own hardcover mockup, then relighting it from that
+    mockup's own shading. The panel boundaries in the flat artwork are back
+    0-452, spine 452-545, front 545-992; the faces in the mockup are
+    front (278,205)(921,92)(921,1250)(278,1434) and
+    spine (135,168)(278,138)(278,1440)(135,1410).
+    The lighting is the mockup's luminance blurred at sigma 38 (enough to erase
+    its copper type), raised to the power 0.62 and clamped, because applying
+    the original contrast 1:1 blew the highlights out on lighter artwork. The
+    hinge fold is drawn back in explicitly, since 38px of blur erases it.
+    Malachi knows it is a composite and can say so if anyone asks.
