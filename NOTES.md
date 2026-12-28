@@ -222,8 +222,18 @@ Every image needs real alt text. Keep it to what the image shows.
     0-452, spine 452-545, front 545-992; the faces in the mockup are
     front (278,205)(921,92)(921,1250)(278,1434) and
     spine (135,168)(278,138)(278,1440)(135,1410).
-    The lighting is the mockup's luminance blurred at sigma 38 (enough to erase
-    its copper type), raised to the power 0.62 and clamped, because applying
-    the original contrast 1:1 blew the highlights out on lighter artwork. The
-    hinge fold is drawn back in explicitly, since 38px of blur erases it.
+    Two things had to be got right, and both were wrong on the first attempt:
+
+    - The flat spine face ends at x=242, not 278. From 242 to 278 is the book's
+      own groove, left untouched so the real fold highlight and shadow survive.
+      Running the spine art across the groove made it read as one wide flat
+      panel with no fold at all.
+    - The lighting blur must be a NORMALISED convolution, masked to the book
+      silhouette: blur(lum x mask) / blur(mask). A plain blur at sigma 38
+      borrows the white backdrop across a spine only 107px wide and lifts it to
+      brighter than the cover. Each face then keeps its true brightness
+      relative to the cover (applied at full strength) while only the variation
+      within the face is softened, power 0.62, because applying the original
+      contrast 1:1 blew the highlights out on lighter artwork.
+
     Malachi knows it is a composite and can say so if anyone asks.
