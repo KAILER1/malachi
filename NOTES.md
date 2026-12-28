@@ -204,3 +204,12 @@ Every image needs real alt text. Keep it to what the image shows.
     `hero_narrow` can come off once it does.
 
 28. **Neither Side Ops project has a year.** Ask Malachi for both.
+
+29. **The Call of the Wild spec sheet was on a flat yellow background.** The
+    yellow was removed to white so it sits with the rest of the site. Method,
+    in case it's ever needed again: yellow has red and green within a few
+    points of each other and blue far below. The copper foil on the book
+    measures R-G of 54 and up, the orange swatches 100 and up, so a threshold
+    of 20 separates them cleanly. A first attempt at 48 caught the copper
+    highlights and turned them lilac. The source file is unchanged; only
+    `static/assets/work/wild-spec.webp` is the edited version.

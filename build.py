@@ -702,14 +702,44 @@ PROJECTS.append(dict(
     gallery=[],
 ))
 
+# --- The Call of the Wild (book design, Side Ops) ---
+WILD = {k: {"url": f"work/wild-{k}.webp"} for k in ("jacket", "flat", "cover", "spec")}
+PROJECTS.append(dict(
+    slug="call-of-the-wild", src=None, title="The Call of the Wild",
+    kind="Book design \u00b7 Typography", badge=None,
+    line="Every letter of the title is a real bone.",
+    summary="A redesign of Jack London\u2019s novel for 3527 Press, with a title built from photographed bones and a cover texture taken from bone itself.",
+    cover="work/wild-cover.webp", cover_fit="contain",
+    facts=[
+        ("Format", "Hardcover, 6 \u00d7 9 inches"),
+        ("Deliverables", "Jacket, cover and spine"),
+        ("My role", "Design, illustration and typography"),
+    ],
+    links=[],
+    hero=dict(kind="img", im=WILD["flat"],
+              alt="The full flat jacket for The Call of the Wild: flaps, back cover, spine and front cover, in dark red bone texture with the title spelled in bones."),
+    sections=[
+        ("The idea", [
+            "The story is about a dog, so the type is made of bone. I bought chicken wings, ate them, "
+            "and photographed the bones, then built every letter of the title out of what was left. "
+            "The background is bone texture zoomed in far enough to read as scarred ground."]),
+        ("The book", [
+            "Inside the jacket the hardcover is bark brown with the title in copper foil, a dark umber "
+            "spine, burnt orange end papers and a brown and orange end band."]),
+    ],
+    gallery=[dict(cols=2, items=[
+                (WILD["cover"], "The front cover on its own: the title spelled in bones over dark red bone texture, with Jack London\u2019s name below."),
+                (WILD["spec"], "Book design sheet: the bark brown hardcover and dark umber spine with the title in copper foil, beside the paper and finishing specifications.")])],
+))
+
 ORDER = ["tallied", "the-black-canon", "obesity-without-stigma", "reply", "citytechlink", "fentanyl", "invisible-poverty", "nike",
-         "pinocchio", "salvia"]
+         "pinocchio", "salvia", "call-of-the-wild"]
 PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
 
 # ---------- second track: work that isn't advertising ----------
 # Add a project the normal way (PROJECTS.append + ORDER), then put its slug
 # here and it moves out of the campaigns grid into its own section below.
-ORDER_OTHER = ["pinocchio", "salvia"]
+ORDER_OTHER = ["pinocchio", "salvia", "call-of-the-wild"]
 
 ADS = [q for q in PROJECTS if q["slug"] not in ORDER_OTHER]
 OTHERS = sorted((q for q in PROJECTS if q["slug"] in ORDER_OTHER),
