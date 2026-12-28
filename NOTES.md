@@ -236,4 +236,13 @@ Every image needs real alt text. Keep it to what the image shows.
       within the face is softened, power 0.62, because applying the original
       contrast 1:1 blew the highlights out on lighter artwork.
 
+    - A straight-edged quad can never fit the head of the book. The spine's
+      top is bounded by a rounded roll-over on the left and by the page block
+      on the right, so the mask is clipped to the real face (large bright
+      regions = backdrop and page block are cut out, small bright regions =
+      the copper type are kept) and then faded in from every boundary with a
+      distance transform, radius 11-13px. That keeps the book's rounded edges
+      and their highlights instead of slicing them off square, which was what
+      made the first versions read as a flat card leaning against something.
+
     Malachi knows it is a composite and can say so if anyone asks.
