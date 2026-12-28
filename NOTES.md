@@ -245,4 +245,14 @@ Every image needs real alt text. Keep it to what the image shows.
       and their highlights instead of slicing them off square, which was what
       made the first versions read as a flat card leaning against something.
 
+    - The destination quad IS the homography. An earlier version flattened the
+      spine's top edge to a horizontal line in order to overshoot it for
+      clipping, which skewed every horizontal line in the artwork and left
+      "LONDON" visibly tilted. The quads must sit on the measured face corners;
+      the distance-transform fade is what handles the rounded edges.
+    - The front panel's left edge is x=242, meeting the spine, so the jacket
+      wraps continuously. Leaving it at 276 exposed the hardcover's own groove
+      as a dark brown gap. The fold is now drawn: a narrow dark band at x=262
+      with a wider board-edge shadow at x=305.
+
     Malachi knows it is a composite and can say so if anyone asks.
