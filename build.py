@@ -709,30 +709,34 @@ PROJECTS.append(dict(
     kind="Book design \u00b7 Typography", badge=None,
     line="Every letter of the title is a real bone.",
     summary="A redesign of Jack London\u2019s novel for 3527 Press, with a title built from photographed bones and a cover texture taken from bone itself.",
-    cover="work/wild-cover.webp", cover_fit="contain",
+    cover="work/wild-hardcover.webp", cover_fit="contain",
     facts=[
         ("Format", "Hardcover, 6 \u00d7 9 inches"),
         ("Deliverables", "Jacket, cover and spine"),
         ("My role", "Design, illustration and typography"),
     ],
     links=[],
-    hero=dict(kind="img", im=WILD["flat"],
-              alt="The full flat jacket for The Call of the Wild: flaps, back cover, spine and front cover, in dark red bone texture with the title spelled in bones."),
+    hero=dict(kind="img", im=WILD["hardcover"], 
+              alt="The hardcover for The Call of the Wild: bark brown boards and a dark umber spine, the title in copper foil."),
+    hero_narrow=True,
     sections=[
-        ("The idea", [
-            "The story is about a dog, so the type is made of bone. I bought chicken wings, ate them, "
-            "and photographed the bones, then built every letter of the title out of what was left. "
-            "The background is bone texture zoomed in far enough to read as scarred ground."]),
         ("The book", [
-            "Inside the jacket the hardcover is bark brown with the title in copper foil, a dark umber "
-            "spine, burnt orange end papers and a brown and orange end band."]),
+            "The hardcover is bark brown with the title in copper foil, a dark umber spine, burnt "
+            "orange end papers and a brown and orange end band."]),
+        ("The idea", [
+            "The story is about a dog, so the type on the jacket is made of bone. I bought chicken "
+            "wings, ate them, and photographed the bones, then built every letter of the title out of "
+            "what was left. The background is bone texture zoomed in far enough to read as scarred ground."]),
     ],
-    gallery_first=[dict(cols=2, items=[
-                (WILD["cover"], "The front cover on its own: the title spelled in bones over dark red bone texture, with Jack London\u2019s name below."),
-                (WILD["jacketed"], "The jacket wrapped on the book, three quarter view, with the spine reading The Call of the Wild above 3527 Press.")])],
-    gallery=[dict(cols=2, items=[
-                (WILD["hardcover"], "The hardcover under the jacket: bark brown boards and a dark umber spine, the title in copper foil."),
+    # The case comes first and the jacket last, so the galleries read
+    # hardcover -> specs -> flat jacket -> front panel and the wrapped book.
+    gallery_first=[dict(cols=1, items=[
                 (WILD["spec"], "Book design sheet: the hardcover and spine beside the paper, foil and finishing specifications.")])],
+    gallery=[dict(cols=1, items=[
+                (WILD["flat"], "The full flat jacket: flaps, back cover, spine and front cover, in dark red bone texture with the title spelled in bones.")])],
+    gallery2=[dict(cols=2, items=[
+                (WILD["cover"], "The jacket\u2019s front panel on its own: the title spelled in bones over dark red bone texture, with Jack London\u2019s name below."),
+                (WILD["jacketed"], "The jacket wrapped on the book, three quarter view, with the spine reading The Call of the Wild above 3527 Press.")])],
 ))
 
 ORDER = ["tallied", "the-black-canon", "obesity-without-stigma", "reply", "citytechlink", "fentanyl", "invisible-poverty", "nike",
