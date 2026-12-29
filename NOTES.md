@@ -302,3 +302,24 @@ Every image needs real alt text. Keep it to what the image shows.
     The two card videos have no metadata and need none: they sit inside
     fixed-ratio card frames.
 
+34. The mounts are glass now, and two things keep it working.
+    Malachi's reference was a clear glass pane on a blue field. Three
+    attempts to get there:
+    - Near-white glass on white: invisible. The frame stopped existing and
+      the artwork floated again, which is what rule 2 exists to prevent.
+    - Smoked (dark) glass: handsome and close to the old ink, but it is
+      not what he asked for.
+    - Clear glass with a cool tint: works. The tint is the whole trick --
+      it is what makes the pane visible against white.
+    The gloss break stops at the frame. Swept across the artwork it lays a
+    diagonal seam over his work and tints it; never do that in a
+    portfolio.
+    No backdrop-filter. The only thing behind a mount is the faint
+    blueprint grid, so blurring it buys nothing and costs a composite per
+    image. The glass is painted: gradient with a hard stop, inset rim,
+    edge sparkle, and a drop-shadow.
+    Use `filter:drop-shadow`, not `box-shadow`, for the lift: clip-path
+    cuts the notch and would clip an outer box-shadow away entirely.
+    Padding went up (9-12px to 14-18px) because the gloss needs room to
+    read. Shrink it again and the glass flattens back to a flat border.
+
