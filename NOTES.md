@@ -270,3 +270,17 @@ Every image needs real alt text. Keep it to what the image shows.
       falling to the right with the book.
 
     Malachi knows it is a composite and can say so if anyone asks.
+
+31. Gallery figures must not stretch to the row height.
+    `.cs-media` is a grid and each `figure` carries the ink mount as its
+    background. Grid cells default to `align-items:stretch`, so in any row of
+    mixed-height images every mount grew to the tallest one and the shorter
+    images sat on a slab of dead ink. Worst cases before the fix, measured at
+    1280px: TALLIED 341px, Obesity Without Stigma 179px, CityTechLink 63px.
+    `align-items:start` on `.cs-media` fixes it everywhere at once. Every
+    figure on every project page now ends 9px below its image, which is the
+    mount's own padding.
+    Only rows of MIXED aspect ratios were affected, so galleries that set
+    `ratio=` (Nike, Fentanyl) never showed it. Don't "fix" this by giving the
+    images a fixed aspect-ratio: that crops Malachi's posters.
+

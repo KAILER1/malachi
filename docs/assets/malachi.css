@@ -281,8 +281,12 @@ main{position:relative;z-index:1;margin-left:var(--rail);max-width:var(--max);pa
 .cs-text ul{padding-left:1.1em;margin:0 0 1em}
 .cs-text strong{color:var(--ink)}
 @media (max-width:820px){.cs-body{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* align-items:start is load-bearing. A grid cell stretches to the tallest item
+   in its row by default, and every figure carries the ink mount as its
+   background, so a shorter image left a slab of ink hanging below it. Starting
+   each figure at the top makes the mount only as tall as the image it holds. */
 .cs-media{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));
-  gap:clamp(10px,1.4vw,18px);margin:clamp(20px,3vw,38px) 0}
+  align-items:start;gap:clamp(10px,1.4vw,18px);margin:clamp(20px,3vw,38px) 0}
 .cs-media figure{margin:0;min-width:0;background:var(--ink);padding:9px;
   clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .cs-media img,.cs-media video{width:100%;border:1px solid rgba(255,255,255,.3)}
