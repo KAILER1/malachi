@@ -113,9 +113,20 @@ def img_tag(im, alt, sizes="(max-width: 720px) 100vw, 50vw", eager=False, lightb
     return tag
 
 
+# A <video> has no intrinsic size until its metadata loads, so without these
+# it collapses to a thin strip and then jumps once the file arrives. The Wix
+# scrape carries the real pixel size and a poster frame for every video, so
+# look them up by URL and emit width/height (which the global `height:auto`
+# turns into a reserved aspect ratio, exactly as for images) plus the poster.
+VIDEO_META = {v["url"]: v for pr in SRC["projects"] for v in pr.get("videos_detail", []) if v.get("url")}
+
+
 def video_tag(src, label):
+    m = VIDEO_META.get(src, {})
+    dims = f' width="{m["width"]}" height="{m["height"]}"' if m.get("width") and m.get("height") else ""
+    poster = f' poster="{wix(m["poster"], 1600)}"' if m.get("poster") else ""
     return (
-        f'<video controls playsinline preload="metadata" aria-label="{E(label)}">'
+        f'<video controls playsinline preload="metadata"{dims}{poster} aria-label="{E(label)}">'
         f'<source src="{src}#t=0.5" type="video/mp4" /></video>'
     )
 
@@ -411,7 +422,7 @@ PROJECTS.append(dict(
     kind="Health campaign · Omnicom Health", badge="2nd place",
     line="Small steps add up.",  # headline from his posters
     summary=para(s, "Inspire patients and HCPs").replace("HCPs", "healthcare providers (HCPs)"),
-    cover=P[s]["cover_image"],
+    cover=O[1]["url"],  # the doctor-and-patient poster: Malachi's own design, not a team piece
     facts=[
         ("Context", "Omnicom Health Brand Challenge · Oct – Nov 2025"),  # resume
         ("Audience", "Individuals and communities seeking professional weight-loss support"),
@@ -419,7 +430,7 @@ PROJECTS.append(dict(
         ("Outcome", "2nd place"),  # resume
     ],
     links=[],
-    hero=dict(kind="img", im=O[3], alt="Obesity Without Stigma billboard: “Small steps add up. Earn rewards when you fight obesity!”"),
+    hero=dict(kind="video", src=P[s]["videos"][0], label="Obesity Without Stigma campaign video"),
     sections=[
         ("The problem", [para(s, "Obesity is often viewed")]),
         ("The insight", [para(s, "Through research and team discussion")]),
@@ -429,8 +440,10 @@ PROJECTS.append(dict(
     gallery=[dict(cols=3, items=[(O[1], "Obesity Without Stigma poster: doctor and patient shaking hands"),
                                  (O[2], "Obesity Without Stigma poster: “Small steps add up”"),
                                  (O[4], "Obesity Without Stigma recipe card")], videos=[]),
-             dict(cols=1, items=[(O[0], "Obesity Without Stigma rewards app screens")], videos=[(P[s]["videos"][0], "Obesity Without Stigma campaign video")]),
-             dict(cols=3, items=[(O[5], "Obesity Without Stigma poster at a subway entrance"), (O[6], "Obesity Without Stigma digital billboard on the street"),
+             dict(cols=1, items=[(O[0], "Obesity Without Stigma rewards app screens")]),
+             dict(cols=2, items=[(O[3], "Obesity Without Stigma billboard: “Small steps add up. Earn rewards when you fight obesity!”"),
+                                 (O[5], "Obesity Without Stigma poster at a subway entrance"),
+                                 (O[6], "Obesity Without Stigma digital billboard on the street"),
                                  (O[7], "Obesity Without Stigma social post")])],
     outcome=["2nd place, Omnicom Health Brand Challenge."],  # resume
     extra=[("Reflection", [para(s, "This project strengthened")])],
@@ -758,7 +771,10 @@ CARD_COVERS = {
     "tallied": [P["tallied"]["images"][20]],
     "reply": [P["civic-by-design"]["images"][2]],
     "fentanyl": P["fentanyl-project"]["images"][:3],
-    "obesity-without-stigma": [P["ohg-campaign"]["images"][3]],
+    # images[1] is the doctor-and-patient poster, Malachi's own design.
+    # CARD_COVERS wins over a project's own `cover`, for the grid card AND
+    # the og:image, so this is the line to change, not `cover`.
+    "obesity-without-stigma": [P["ohg-campaign"]["images"][1]],
     "invisible-poverty": [P["invisible-poverty"]["images"][5]],
     "nike": P["nike"]["images"][:4],
 }

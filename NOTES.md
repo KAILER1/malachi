@@ -284,3 +284,21 @@ Every image needs real alt text. Keep it to what the image shows.
     `ratio=` (Nike, Fentanyl) never showed it. Don't "fix" this by giving the
     images a fixed aspect-ratio: that crops Malachi's posters.
 
+32. CARD_COVERS beats a project's own `cover`.
+    For any slug listed in CARD_COVERS, that entry supplies the grid card AND
+    the og:image, and the project's `cover` is ignored. Changing `cover` alone
+    looks right in the source and changes nothing on the page. To change what
+    a project shows on the work grid or when its link is shared, edit
+    CARD_COVERS first and check whether `cover` still needs to agree.
+
+33. Videos need width, height and a poster or they collapse.
+    A <video> has no intrinsic size until its metadata loads, so it renders as
+    a thin strip and then jumps to full height when the file arrives. On the
+    Obesity hero that measured 1073x152 instead of 1073x605. The Wix scrape
+    carries the true pixel size and a poster frame for every video in
+    `videos_detail`, so VIDEO_META looks them up by URL and video_tag emits
+    width/height (the global `height:auto` turns these into a reserved aspect
+    ratio, same mechanism as note 22) plus poster. Five videos site-wide.
+    The two card videos have no metadata and need none: they sit inside
+    fixed-ratio card frames.
+
