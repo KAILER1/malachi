@@ -323,3 +323,30 @@ Every image needs real alt text. Keep it to what the image shows.
     Padding went up (9-12px to 14-18px) because the gloss needs room to
     read. Shrink it again and the glass flattens back to a flat border.
 
+35. The site is dark now. What the conversion turned on.
+    The stylesheet was rewritten rather than patched: ground #0a0b0c, type in
+    cream #f2ece1 (never pure white, which vibrates on near-black), accent
+    #6fd7ff. The four governing rules are in the stylesheet header.
+    - The left rail is gone. `--rail` is now 0 and `.mp-top` is a sticky bar
+      with the nav spread evenly across the full width. `.mp-top__in` is the
+      status line, NOT a wrapper: logo, nav and status are siblings.
+    - The headline is Orbitron, which has no width axis, so the old
+      font-stretch driver would do nothing. The cursor now drives letter
+      tracking, a few pixels of lift, and a blue glow with a faint channel
+      split. The entrance decodes each glyph out of noise.
+    - `kinetic()` takes a `start` index so the two stacked lines of the
+      headline keep one running stagger.
+    - The hero's first eyebrow ("// 01 — Title") is hidden; it collided with
+      the location line once the hero centred.
+
+36. Light-ground artwork needs a cream mat on a dark page.
+    A lot of Malachi's work is photographed or mocked up on white. On the dark
+    plate those read as holes burnt in the page: the Call of the Wild spec
+    sheet was the worst case. `is_light_local()` samples a local image's edge
+    pixels at build time and tags anything averaging over 205, and `.is-light`
+    swaps the dark plate for a cream one.
+    IT CANNOT MEASURE WIX-HOSTED IMAGES, because the build has no network
+    access to wixstatic.com. Those are flagged by hand: add the URL to
+    LIGHT_WIX. Candidates to check in a browser: the Obesity recipe card,
+    REPLY.'s screens, and the Invisible Poverty mock-ups.
+

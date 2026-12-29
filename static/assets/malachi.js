@@ -74,41 +74,68 @@ document.querySelectorAll("[data-hover-play]").forEach((v) => {
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// Kinetic headline. Saira carries a width axis (50%-125%); the cursor pulls it
-// open per letter. Three states: entrance, an idle wave, then live under the pointer.
+// Kinetic headline. Orbitron carries no width axis, so the cursor drives
+// tracking, lift and glow instead, and the entrance decodes each glyph out of
+// noise. Three states: boot, an idle charge, then live under the pointer.
 const kin = document.querySelector(".k");
-if (kin && !REDUCE) {
+if (kin) {
   const L = [...kin.querySelectorAll(".k-l")];
   const zone = kin.closest("section") || kin;
-  setTimeout(() => kin.classList.add("ready"), L.length * 42 + 820);
 
-  if (FINE && L.length) {
-    let centers = [], frame = 0, x = 0;
-    const measure = () => {
-      centers = L.map((el) => {
-        const r = el.getBoundingClientRect();
-        return r.left + r.width / 2;
+  if (REDUCE) {
+    kin.classList.add("ready");
+  } else {
+    const NOISE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\<>#*+";
+    L.forEach((el, i) => {
+      const real = el.textContent;
+      el.dataset.ch = real;
+      el.classList.add("boot");
+      let n = 0;
+      const runs = 7 + ((i * 3) % 6);
+      const id = setInterval(() => {
+        el.textContent = NOISE[(Math.random() * NOISE.length) | 0];
+        if (++n >= runs) {
+          clearInterval(id);
+          el.textContent = real;
+          el.classList.remove("boot");
+        }
+      }, 34);
+    });
+    setTimeout(() => kin.classList.add("ready"), L.length * 60 + 900);
+
+    if (FINE && L.length) {
+      let centers = [], frame = 0, x = 0;
+      const measure = () => {
+        centers = L.map((el) => {
+          const r = el.getBoundingClientRect();
+          return r.left + r.width / 2;
+        });
+      };
+      const paint = () => {
+        frame = 0;
+        for (let i = 0; i < L.length; i++) {
+          const t = Math.max(0, 1 - Math.abs(x - centers[i]) / 300);
+          L[i].style.letterSpacing = (t * t * 0.085).toFixed(4) + "em";
+          L[i].style.transform = "translateY(" + (-t * t * 7).toFixed(2) + "px)";
+          if (t > 0.45) L[i].setAttribute("data-near", "");
+          else L[i].removeAttribute("data-near");
+        }
+      };
+      zone.addEventListener("pointerenter", () => { measure(); kin.classList.add("live"); });
+      zone.addEventListener("pointermove", (e) => {
+        x = e.clientX;
+        if (!frame) frame = requestAnimationFrame(paint);
       });
-    };
-    const paint = () => {
-      frame = 0;
-      for (let i = 0; i < L.length; i++) {
-        const t = Math.max(0, 1 - Math.abs(x - centers[i]) / 280);
-        L[i].style.setProperty("--w", (70 + t * t * 52).toFixed(1) + "%");
-        if (t > 0.55) L[i].setAttribute("data-near", "");
-        else L[i].removeAttribute("data-near");
-      }
-    };
-    zone.addEventListener("pointerenter", () => { measure(); kin.classList.add("live"); });
-    zone.addEventListener("pointermove", (e) => {
-      x = e.clientX;
-      if (!frame) frame = requestAnimationFrame(paint);
-    });
-    zone.addEventListener("pointerleave", () => {
-      kin.classList.remove("live");
-      L.forEach((el) => { el.style.removeProperty("--w"); el.removeAttribute("data-near"); });
-    });
-    addEventListener("resize", () => { if (kin.classList.contains("live")) measure(); }, { passive: true });
+      zone.addEventListener("pointerleave", () => {
+        kin.classList.remove("live");
+        L.forEach((el) => {
+          el.style.letterSpacing = "";
+          el.style.transform = "";
+          el.removeAttribute("data-near");
+        });
+      });
+      addEventListener("resize", () => { if (kin.classList.contains("live")) measure(); }, { passive: true });
+    }
   }
 }
 

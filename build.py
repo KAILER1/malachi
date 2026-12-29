@@ -31,9 +31,9 @@ DRAFT_BANNER = True
 ALLOW_SEARCH_ENGINES = False
 # Colours used outside the CSS (tab icon, phone browser bar). Keep them equal to
 # --accent and --bg in static/assets/malachi.css.
-ACCENT = "#ff5a0a"
-BACKGROUND = "#ffffff"
-INK = "#0b1220"
+ACCENT = "#6fd7ff"
+BACKGROUND = "#0a0b0c"
+INK = "#f2ece1"
 # ---------------------------------------------
 
 BASE = BASE_PATH.rstrip("/")
@@ -80,6 +80,33 @@ def local_src(url):
     if url.startswith(("http://", "https://", "/")):
         return url
     return f"{BASE}/assets/{url.lstrip('/')}"
+
+
+def is_light_local(url):
+    """True when a local image is mostly light at its edges. On a dark page that
+    artwork needs a cream mat, not a dark plate (NOTES 35). Wix-hosted images
+    can't be measured at build time, so they are flagged by hand in LIGHT_WIX."""
+    if url.startswith(("http://", "https://", "/")):
+        return url in LIGHT_WIX
+    p = HERE / "static" / "assets" / url.lstrip("/")
+    if not p.exists():
+        return False
+    try:
+        from PIL import Image
+        im = Image.open(p).convert("L")
+        w, h = im.size
+        px = im.load()
+        edge = []
+        for x in range(0, w, max(1, w // 60)):
+            edge += [px[x, 0], px[x, h - 1]]
+        for y in range(0, h, max(1, h // 60)):
+            edge += [px[0, y], px[w - 1, y]]
+        return sum(edge) / len(edge) > 205
+    except Exception:
+        return False
+
+
+LIGHT_WIX = set()  # add Wix image URLs here when they turn out to be light-ground
 
 
 def local_dims(url):
@@ -145,10 +172,11 @@ def text_html(blocks):
     return "".join(out)
 
 
-def kinetic(text):
-    """Split a line into per-letter spans so CSS/JS can drive Archivo's width axis.
-    Words stay unbreakable; --i carries the letter's position for the stagger."""
-    words, i = [], 0
+def kinetic(text, start=0):
+    """Split a line into per-letter spans. Orbitron has no width axis, so the
+    JS drives tracking, lift and glow per letter; --i carries the stagger.
+    `start` keeps the index running across two stacked lines of the headline."""
+    words, i = [], start
     for word in text.split(" "):
         spans = "".join(f'<span class="k-l" style="--i:{i + n}">{E(c)}</span>' for n, c in enumerate(word))
         words.append(f'<span class="k-w">{spans}</span>')
@@ -814,7 +842,8 @@ def gallery_html(groups):
         figs = []
         for im, alt in g.get("items", []):
             sizes = "(max-width: 640px) 100vw, " + f"{max(20, 100 // cols)}vw"
-            figs.append(f'<figure><button type="button" class="lb-btn" data-lb="{wix(im["url"], 2400)}" aria-label="View larger: {E(alt)}">'
+            lt = " is-light" if is_light_local(im["url"]) else ""
+            figs.append(f'<figure class="{lt.strip()}"><button type="button" class="lb-btn" data-lb="{wix(im["url"], 2400)}" aria-label="View larger: {E(alt)}">'
                         f'{img_tag(im, alt, sizes=sizes)}</button></figure>')
         for src, label in g.get("videos", []):
             figs.append(f'<figure class="wide">{video_tag(src, label)}<figcaption>{E(label)}</figcaption></figure>')
@@ -841,6 +870,7 @@ def project_page(p, nxt):
     h = p.get("hero")
     if h and h["kind"] == "img":
         narrow = " is-narrow" if p.get("hero_narrow") else ""
+        narrow += " is-light" if is_light_local(h["im"]["url"]) else ""
         hero = f'<div class="cs-hero-media{narrow}">{img_tag(h["im"], h["alt"], sizes="(max-width: 1320px) 100vw, 1320px", eager=True)}</div>'
     elif h and h["kind"] == "video":
         hero = f'<div class="cs-hero-media">{video_tag(h["src"], h["label"])}</div>'
@@ -954,12 +984,14 @@ def home_page():
           <span class="smoke smoke--b"></span>
           <span class="smoke smoke--c"></span>
           <span class="mp-hero__fade"></span>
+          <span class="mp-hero__scan"></span>
+          <span class="mp-hero__sweep"></span>
         </div>
         <div class="mp-hero__top">
           <p class="eyebrow">// 01 — Title</p>
           <p class="eyebrow">New York City <i>/</i> BFA Communication Design <i>/</i> 2026</p>
         </div>
-        <h1 class="display k" aria-label="Malachi Patton."><span class="k-in" aria-hidden="true">{kinetic("Malachi Patton")}<em>.</em></span></h1>
+        <h1 class="display k" aria-label="Malachi Patton."><span class="k-in" aria-hidden="true">{kinetic("Malachi")}</span><span class="k-in" aria-hidden="true">{kinetic("Patton", 7)}<em>.</em></span></h1>
         <p class="mp-hero__role">Visual Designer <i>//</i> Copywriter</p>
         <p class="mp-hero__lede">I take campaigns from the idea and the words through to the finished visuals.</p>
         <div class="mp-hero__cta">
